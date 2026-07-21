@@ -1,0 +1,34 @@
+/* 
+    Reset Básico e Variáveis Globais
+*/
+:root {
+    --bg-color: #0d1117; /* Fundo escuro moderno, estilo GitHub/AimLab */
+    --text-color: #ffffff;
+    --accent-color: #00d8ff; /* Ciano para destaques */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Previne barras de rolagem */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* O container principal onde o canvas do WebGL será renderizado */
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1; /* O WebGL fica no fundo, a UI (hud, menu) ficará com z-index maior depois */
+}

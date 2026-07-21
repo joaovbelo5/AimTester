@@ -1,0 +1,324 @@
+/* 
+    Estilos do Menu (Glassmorphism e estética moderna)
+*/
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10;
+    pointer-events: none; /* Deixa os cliques passarem para o 3D quando o menu estiver fechado */
+    display: flex;
+    justify-content: flex-start; /* Alinhamento do menu à esquerda (estilo Valorant) */
+    align-items: center;
+}
+
+/* O container do menu precisa receber cliques */
+.menu-container {
+    pointer-events: auto; 
+    width: 400px;
+    height: 100vh;
+    background: rgba(15, 20, 25, 0.6); /* Fundo translúcido escuro */
+    backdrop-filter: blur(15px); /* Efeito de vidro borrado (Glassmorphism) */
+    -webkit-backdrop-filter: blur(15px);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.4s ease;
+    opacity: 0;
+}
+
+.menu-container.active {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Header / Logo */
+.menu-header .logo {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.menu-header .logo span {
+    color: var(--accent-color);
+}
+
+.menu-header .subtitle {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1px;
+}
+
+/* Navegação e Botões */
+.menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: -100px; /* Sobe um pouco os botões para centralizar melhor */
+}
+
+.menu-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: left;
+    padding: 15px 20px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    border-left: 3px solid transparent;
+}
+
+.menu-btn:hover {
+    color: #ffffff;
+    border-left: 3px solid var(--accent-color);
+    background: linear-gradient(90deg, rgba(0, 216, 255, 0.1) 0%, rgba(0,0,0,0) 100%);
+    padding-left: 30px; /* Animação sutil de movimento */
+}
+
+/* Botão Principal em Destaque */
+.menu-btn.primary {
+    color: #ffffff;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.menu-btn.primary:hover {
+    background: linear-gradient(90deg, rgba(0, 216, 255, 0.2) 0%, rgba(0,0,0,0) 100%);
+    padding-left: 25px;
+    text-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+}
+
+/* Footer do Menu */
+.menu-footer { font-size: 0.75rem; color: rgba(255, 255, 255, 0.3); }
+
+/* Painéis Secundários (Ex: Settings) */
+.panel-container {
+    position: absolute;
+    left: 450px; /* Fica ao lado do menu principal */
+    width: 500px;
+    height: 80vh;
+    background: rgba(15, 20, 25, 0.8);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    pointer-events: auto;
+    
+    /* Animação de entrada */
+    transform: translateX(-50px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.panel-container.active {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 15px;
+}
+
+.panel-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 15px;
+}
+
+/* Custom Scrollbar for panel-content */
+.panel-content::-webkit-scrollbar {
+    width: 6px;
+}
+.panel-content::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.2); 
+}
+.panel-content::-webkit-scrollbar-thumb {
+    background: var(--accent-color); 
+    border-radius: 10px;
+}
+
+.panel-header h2 {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.setting-group {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.setting-group label {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.setting-group input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+}
+
+/* Lista de Estatísticas */
+.stats-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    border-left: 3px solid var(--accent-color);
+}
+
+.stat-item strong {
+    color: var(--accent-color);
+}
+
+.stats-list::-webkit-scrollbar {
+    width: 6px;
+}
+.stats-list::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.2); 
+}
+.stats-list::-webkit-scrollbar-thumb {
+    background: var(--accent-color); 
+    border-radius: 10px;
+}
+
+/* Tela de Resultados (Centralizada) */
+.results-centered {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    width: 500px;
+    height: auto;
+}
+
+.results-centered.active {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.centered-header {
+    justify-content: center;
+}
+
+.results-stats {
+    font-size: 1.5rem;
+    line-height: 2;
+    text-align: center;
+}
+
+.results-stats strong {
+    color: var(--accent-color);
+}
+
+.results-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.menu-btn.secondary {
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    border-left: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+}
+
+.menu-btn.secondary:hover {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid var(--accent-color);
+}
+
+.results-actions .menu-btn.primary {
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    margin-bottom: 0;
+}
+
+/* Responsividade para Monitores Menores (1366x768 e 1600x900) */
+@media (max-width: 1600px), (max-height: 900px) {
+    .menu-container {
+        width: 350px;
+        padding: 40px 30px;
+    }
+    .panel-container {
+        left: 370px;
+        width: 450px;
+        padding: 30px;
+    }
+    .menu-nav {
+        margin-top: -50px;
+    }
+    .menu-header .logo {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 1400px), (max-height: 800px) {
+    .menu-container {
+        width: 300px;
+        padding: 30px 20px;
+    }
+    .panel-container {
+        left: 320px;
+        width: 400px;
+        padding: 20px;
+    }
+    .menu-header .logo {
+        font-size: 1.8rem;
+    }
+    .menu-btn {
+        font-size: 1.2rem;
+        padding: 10px 15px;
+    }
+    .menu-btn.primary {
+        font-size: 1.5rem;
+    }
+    .menu-nav {
+        margin-top: -20px;
+    }
+    .results-centered {
+        width: 400px;
+    }
+    .results-stats {
+        font-size: 1.2rem;
+    }
+}
